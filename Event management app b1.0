@@ -1,0 +1,103 @@
+import React, { useState } from 'react'; const EventManagementApp = () => { const [role, setRole] = useState('planner'); const [activeTab, setActiveTab] = useState('dashboard'); const [events, setEvents] = useState([ { id: 1, name: 'Sharma-Patel Wedding', date: '2024-06-15', venue: 'The Grand Palace Hotel', guests: 350, budget: 850000, status: 'In Progress', progress: 65 } ]); const [tasks, setTasks] = useState([ { id: 1, title: 'Finalize guest list', status: 'done', owner: 'Bride', dueDate: '2024-05-20' }, { id: 2, title: 'Confirm catering menu', status: 'in-progress', owner: 'Planner', dueDate: '2024-05-25' }, { id: 3, title: 'Decorations design approval', status: 'todo', owner: 'Vendor', dueDate: '2024-05-30' }, { id: 4, title: 'Finalize photography shots', status: 'todo', owner: 'Photographer', dueDate: '2024-06-10' } ]); const [guests, setGuests] = useState([ { id: 1, name: 'Rahul Sharma', rsvp: 'yes', dietary: 'Vegetarian', +1: null }, { id: 2, name: 'Priya Patel', rsvp: 'yes', dietary: 'Vegan', +1: 'Arjun Patel' }, { id: 3, name: 'Amit Kumar', rsvp: 'pending', dietary: 'None', +1: null }, { id: 4, name: 'Neha Singh', rsvp: 'no', dietary: 'Gluten-free', +1: null } ]); const [budget, setBudget] = useState({ total: 850000, spent: 520000, items: [ { category: 'Venue', amount: 450000, paid: true }, { category: 'Catering', amount: 200000, paid: true }, { category: 'Decorations', amount: 150000, paid: false }, { category: 'Photography', amount: 80000, paid: false } ] }); const [vendors, setVendors] = useState([ { id: 1, name: 'Taj Catering', type: 'Catering', contact: 'Ramesh', status: 'Confirmed', phone: '9876543210' }, { id: 2, name: 'Bloom Decorators', type: 'Decorations', contact: 'Priya', status: 'In Review', phone: '9876543211' }, { id: 3, name: 'Shutter Magic', type: 'Photography', contact: 'Arjun', status: 'Confirmed', phone: '9876543212' } ]); const [messages, setMessages] = useState([ { id: 1, from: 'Bride', text: 'Can we change the flower color to pink?', time: '2:30 PM' }, { id: 2, from: 'Planner', text: 'Let me check with the decorator', time: '2:45 PM' }, { id: 3, from: 'Bloom Decorators', text: 'Pink flowers available at +₹5000', time: '3:00 PM' } ]); const [newMessage, setNewMessage] = useState(''); const event = events[0]; return (
+{/* Header */}
+🌸 Khajuraho Events Management
+{['planner', 'client', 'vendor', 'hotel'].map(r => ( setRole(r)} style={{ padding: '6px 12px', background: role === r ? 'rgba(255,255,255,0.25)' : 'rgba(255,255,255,0.1)', border: '0.5px solid rgba(255,255,255,0.3)', color: 'white', borderRadius: '4px', cursor: 'pointer', fontSize: '12px', fontWeight: '500', textTransform: 'capitalize' }} > {r} ))}
+{event.name}
+{event.venue} • {event.date} • {event.guests} guests
+{/* Navigation */}
+{['dashboard', 'timeline', 'guests', 'budget', 'vendors', 'gallery', 'messages', 'feedback'].map(tab => ( setActiveTab(tab)} style={{ padding: '12px 16px', background: 'none', border: 'none', borderBottom: activeTab === tab ? '2px solid #7F77DD' : '2px solid transparent', color: activeTab === tab ? '#7F77DD' : 'var(--color-text-secondary)', cursor: 'pointer', fontSize: '13px', fontWeight: activeTab === tab ? '500' : '400', textTransform: 'capitalize', whiteSpace: 'nowrap' }} > {tab} ))}
+{/* Content */}
+{/* Dashboard */} {activeTab === 'dashboard' && (
+Event Progress
+{event.progress}%
+Budget Used
+₹{(budget.spent / 100000).toFixed(1)}L / {(budget.total / 100000).toFixed(1)}L
+RSVP Status
+{guests.filter(g => g.rsvp === 'yes').length} Confirmed
+Vendors Confirmed
+{vendors.filter(v => v.status === 'Confirmed').length}/{vendors.length}
+Quick Tasks
+{tasks.slice(0, 3).map(task => (
+{task.title}
+{task.owner} • Due: {task.dueDate}
+{task.status.replace('-', ' ')}
+))}
+)} {/* Timeline (Kanban + Gantt) */} {activeTab === 'timeline' && (
+Kanban Board
+{['todo', 'in-progress', 'done'].map(status => (
+{status.replace('-', ' ')} ({tasks.filter(t => t.status === status).length})
+{tasks.filter(t => t.status === status).map(task => (
+{task.title}
+{task.owner}
+Due: {task.dueDate}
+))}
+))}
+Gantt Timeline
+{tasks.map(task => (
+{task.title.substring(0, 20)}
+{task.dueDate}
+))}
+)} {/* Guests */} {activeTab === 'guests' && (
+Guest List ({guests.length})
+{guests.map(guest => ( ))}
+Name	RSVP	Dietary	Plus One
+{guest.name}	{guest.rsvp}	{guest.dietary}	{guest['+1'] || '-'}
+)} {/* Budget */} {activeTab === 'budget' && (
+Total Budget
+₹{(budget.total / 100000).toFixed(1)}L
+Amount Spent
+₹{(budget.spent / 100000).toFixed(1)}L
+Remaining
+₹{((budget.total - budget.spent) / 100000).toFixed(1)}L
+Expense Breakdown
+{budget.items.map((item, idx) => (
+{item.category}
+₹{(item.amount / 100000).toFixed(1)}L
+{item.paid ? 'Paid' : 'Pending'}
+))}
+)} {/* Vendors */} {activeTab === 'vendors' && (
+Vendor Management
+{vendors.map(vendor => (
+{vendor.name}
+{vendor.type}
+{vendor.status}
+Contact: {vendor.contact}
+Phone: {vendor.phone}
+Send Message
+))}
+)} {/* Gallery */} {activeTab === 'gallery' && (
+Photo Gallery
+📸
+Drag photos here or click to upload
+Choose Files
+{[1, 2, 3, 4, 5, 6].map(i => (
+📷
+))}
+)} {/* Messages */} {activeTab === 'messages' && (
+Event Chat
+{messages.map(msg => (
+{msg.from.charAt(0)}
+{msg.from}
+{msg.text}
+{msg.time}
+))}
+{newMessage}
+ setNewMessage(e.target.value)} style={{ flex: 1, padding: '8px 12px', border: '0.5px solid var(--color-border-tertiary)', borderRadius: 'var(--border-radius-md)', fontSize: '13px' }} /> Send
+)} {/* Feedback */} {activeTab === 'feedback' && (
+Post-Event Feedback
+Overall Experience (1-5 stars)
+{[1, 2, 3, 4, 5].map(i => ( ★ ))}
+Comments 
+              </div>
+              <button style={{ padding: '10px 20px', background: '#7F77DD', color: 'white', border: 'none', borderRadius: 'var(--border-radius-md)', cursor: 'pointer', fontSize: '13px', fontWeight: '500', width: '100%' }}>
+                Submit Feedback
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default EventManagementApp;
